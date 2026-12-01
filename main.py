@@ -1,6 +1,7 @@
 """Solana One-Liner Open entry.
 
-Writes a single line of copy pitching Solana to /output/entry.txt.
+Writes a single line of copy pitching Solana to /output/entry.txt and
+prints exactly that line to stdout (nothing else).
 The line is fixed text: the same input always produces the same output,
 so the two grader runs are byte-identical.
 
@@ -14,15 +15,22 @@ The line is built to the judge's brief, in its priority order:
 5. plain words for someone outside crypto, no jargon.
 """
 
+import os
+
 LINE = (
     "Solana settles your payment before your card leaves your hand, "
     "thousands a second, for pennies."
 )
 
+OUTPUT = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
+
 
 def main() -> None:
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    assert 1 <= len(LINE) <= 200, "entry must be 1-200 characters"
+    assert LINE.strip(), "entry must not be only whitespace"
+    with open(OUTPUT, "w", encoding="utf-8") as f:
         f.write(LINE)
+    print(LINE)
 
 
 if __name__ == "__main__":
